@@ -1,10 +1,10 @@
 <!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DESaster · Feistel-Simulator</title><style>
 :root{color-scheme:dark;--bg:#101820;--panel:#17232d;--line:#354754;--mint:#78ebc2;--gold:#ffcb78;--soft:#b6c8d1}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eff7f8;font:1rem/1.55 system-ui,sans-serif}header,main,footer{max-width:1180px;margin:auto;padding:20px clamp(16px,4vw,48px)}header{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);align-items:center}header b,small,.eyebrow,code{font-family:Consolas,monospace}header b{letter-spacing:.08em}header span,.eyebrow{color:var(--mint)}h1{font-size:clamp(3.2rem,7vw,5.7rem);line-height:1;margin:20px 0 8px;letter-spacing:-.07em}h1 i{font-style:normal;color:var(--mint)}h2{font-size:1.55rem;letter-spacing:-.035em;margin:.2em 0}p{color:var(--soft);margin:.5em 0 1em}.layout{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}.card,details{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:clamp(16px,2.4vw,28px);min-width:0}.diagram{background-color:#14212a;background-image:radial-gradient(#344752 1px,transparent 1px);background-size:18px 18px}.bar,.nav,form{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.bar{justify-content:space-between;margin:22px 0 12px}.nav{justify-content:space-between;margin-top:18px}button,input,select{font:inherit;border:1px solid #55707f;background:#14212b;color:inherit;border-radius:8px;padding:8px 13px}button,select,summary{cursor:pointer}button:disabled{opacity:.35;cursor:default}button.primary{background:var(--mint);color:#11251f;font-weight:700}button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.rows{display:grid;gap:8px}.value{padding:9px 12px;background:#0e1921;border-left:3px solid var(--mint);border-radius:4px}.value small{display:block;color:var(--soft)}code{font-size:1.05rem;overflow-wrap:anywhere;letter-spacing:.045em}.diagram svg{width:100%;display:block;max-height:380px}.eyebrow{font-size:.86rem;letter-spacing:.08em}.legend{font-size:.88rem;margin:10px 0 0}details{margin-top:16px}summary{font-weight:bold}form{align-items:end;margin-top:14px}label{display:grid;gap:4px}input{font-family:monospace;width:19ch}footer,a{color:var(--soft)}footer{font-size:.9rem}.sbox{padding:10px 0}.sbox b{color:var(--gold)}.track{height:5px;background:#34424b;margin:14px 0}.track span{height:100%;display:block;background:var(--mint)}@media(max-width:750px){.layout{grid-template-columns:1fr}header{font-size:.85rem}.bar{align-items:start}.diagram svg{max-height:300px}} 
 </style><header><b><span>⊕</span> GinuX42</b><small>Kryptografie-Labor</small></header><main><h1>DES<i>aster</i></h1><p>Verfolge einen 64-Bit-Block durch das Feistelnetzwerk. Jeder Draht im Schaltbild gehört zu einem Wert, den du selbst nachrechnen kannst.</p>
-<div class="bar"><label>Station<select id="station"></select></label><label>Werte anzeigen<select id="format"><option>Hexadezimal</option><option>Binär</option></select></label></div>
-<div class="layout"><section class="card diagram"><div class="eyebrow">SIGNALFLUSS</div><h2 id="diagramTitle"></h2><svg id="svg" viewBox="0 0 480 315" role="img" aria-labelledby="diagramTitle"></svg><p class="legend">Mint zeigt den aktiven Rechenweg. Pfeile geben die Leserichtung an.</p></section>
+<div class="bar"><button id="reverse">Ergebnis entschlüsseln</button><label>Station<select id="station"></select></label><label>Werte anzeigen<select id="format"><option>Hexadezimal</option><option>Binär</option></select></label></div>
+<p id="direction" aria-live="polite"></p><div class="layout"><section class="card diagram"><div class="eyebrow">SIGNALFLUSS</div><h2 id="diagramTitle"></h2><svg id="svg" viewBox="0 0 480 315" role="img" aria-labelledby="diagramTitle"></svg><p class="legend">Mint zeigt den aktiven Rechenweg. Pfeile geben die Leserichtung an.</p></section>
 <section class="card"><small class="eyebrow" id="counter"></small><div class="track"><span id="progress"></span></div><div aria-live="polite"><h2 id="title"></h2><p id="desc"></p></div><div class="rows" id="values"></div><div id="boxView" class="sbox" hidden><label>S-Box untersuchen<select id="box"></select></label><div id="boxText"></div></div><div class="nav"><button id="back">Zurück</button><button class="primary" id="forward">Weiter</button></div></section></div>
-<details><summary>Klartextblock und Schlüssel ändern</summary><form id="form"><label>Klartext in Hex<input id="block" required pattern="[0-9A-Fa-f]{16}" maxlength="16" value="0123456789ABCDEF"></label><label>Schlüssel in Hex<input id="key" required pattern="[0-9A-Fa-f]{16}" maxlength="16" value="133457799BBCDFF1"></label><button>Neu berechnen</button></form><p>Je 16 Hexziffern (0–9, A–F) ergeben 64 Bit. Beim Schlüssel verwendet DES 56 Bit für die Berechnung. Jedes achte Bit dient der Parität.</p></details>
+<details><summary>Eingabeblock und Schlüssel ändern</summary><form id="form"><label><span id="inputLabel">Klartext in Hex</span><input id="block" required pattern="[0-9A-Fa-f]{16}" maxlength="16" value="0123456789ABCDEF"></label><label>Schlüssel in Hex<input id="key" required pattern="[0-9A-Fa-f]{16}" maxlength="16" value="133457799BBCDFF1"></label><button>Neu berechnen</button></form><p>Je 16 Hexziffern (0–9, A–F) ergeben 64 Bit. Beim Schlüssel verwendet DES 56 Bit für die Berechnung. Jedes achte Bit dient der Parität.</p></details>
 </main><footer>DES dient hier als historisches Lehrbeispiel. <a href="https://csrc.nist.gov/pubs/fips/46-3/final">Algorithmus und Tabellen bei NIST</a></footer><script>const IP=[58,50,42,34,26,18,10,2,60,52,44,36,28,20,12,4,62,54,46,38,30,22,14,6,64,56,48,40,32,24,16,8,57,49,41,33,25,17,9,1,59,51,43,35,27,19,11,3,61,53,45,37,29,21,13,5,63,55,47,39,31,23,15,7];
 const FP=Array.from({length:64},(_,i)=>IP.indexOf(i+1)+1);
 const PC1=[57,49,41,33,25,17,9,1,58,50,42,34,26,18,10,2,59,51,43,35,27,19,11,3,60,52,44,36,63,55,47,39,31,23,15,7,62,54,46,38,30,22,14,6,61,53,45,37,29,21,13,5,28,20,12,4];
@@ -25,24 +25,31 @@ const perm=(b,t)=>t.map(p=>b[p-1]).join('');
 const xor=(a,b)=>Array.from(a,(v,i)=>v===b[i]?'0':'1').join('');
 const rot=(b,n)=>b.slice(n)+b.slice(0,n);
 const E=Array.from({length:48},(_,i)=>(Math.floor(i/6)*4+i%6+31)%32+1);
-function trace(block,key){
+function trace(block,key,decrypt=false){
  const initial=perm(bits(block),IP), k=perm(bits(key),PC1);
  let l=initial.slice(0,32),r=initial.slice(32),c=k.slice(0,28),d=k.slice(28);
- const rounds=[];
+ const rounds=[],keys=[];
  for (const shift of [1,1,2,2,2,2,2,2,1,2,2,2,2,2,2,1]){
   c=rot(c,shift); d=rot(d,shift);
-  const sub=perm(c+d,PC2),exp=perm(r,E),mix=xor(exp,sub);
+  keys.push({sub:perm(c+d,PC2),shift,number:keys.length+1});
+ }
+ if(decrypt) keys.reverse();
+ for(const {sub,shift,number} of keys){
+  const exp=perm(r,E),mix=xor(exp,sub);
   const boxes=mix.match(/.{6}/g).map((group,i)=>{
    const row=parseInt(group[0]+group[5],2),col=parseInt(group.slice(1,5),2);
    return {group,row,col,out:bits(S[i][row][col])};
   });
   const s=boxes.map(b=>b.out).join(''),f=perm(s,P),next=xor(l,f);
-  rounds.push({l,r,exp,sub,mix,boxes,s,f,next,c,d,shift});
+  rounds.push({l,r,exp,sub,mix,boxes,s,f,next,number,shift});
   l=r; r=next;
  }
  return {initial,rounds,pre:r+l,result:hex(perm(r+l,FP))};
 }
 const $=id=>document.getElementById(id);
+let decrypt=false, activeKey=$('key').value;
+const inputName=()=>decrypt?'Geheimtext':'Klartext';
+const outputName=()=>decrypt?'Klartext':'Geheimtext';
 let data=trace($('block').value,$('key').value),step=0,plain=$('block').value;
 const names=['Eingang','Expansion E','Schlüssel-XOR','S-Boxen','Permutation P','Mischen und tauschen'];
 for(const name of ['Start · Eingangspermutation',...data.rounds.map((_,i)=>'Runde '+(i+1)),'Ziel · Geheimtext']) $('station').add(new Option(name));
@@ -55,27 +62,32 @@ function draw(nodes,edges){
 function diagram(n,stage){
  if(step===0||step===97){
   const first=step===0;
-  draw([[240,50,195,first?'Klartext · 64 Bit':'R₁₆ ‖ L₁₆',1],[240,145,185,first?'Permutation IP':'Permutation IP⁻¹',1],...(first?[[122,245,140,'L₀ · 32 Bit',1],[358,245,140,'R₀ · 32 Bit',1]]:[[240,245,200,'Geheimtext',1]])],[['M240 67V126',1],...(first?[['M240 162V189H122V226',1],['M240 189H358V226',1]]:[['M240 162V226',1]])]);return;
+  draw([[240,50,195,first?inputName()+' · 64 Bit':'R₁₆ ‖ L₁₆',1],[240,145,185,first?'Permutation IP':'Permutation IP⁻¹',1],...(first?[[122,245,140,'L₀ · 32 Bit',1],[358,245,140,'R₀ · 32 Bit',1]]:[[240,245,200,outputName(),1]])],[['M240 67V126',1],...(first?[['M240 162V189H122V226',1],['M240 189H358V226',1]]:[['M240 162V226',1]])]);return;
  }
  const a=stage,sub=i=>String(i).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]);
- draw([[80,30,95,'L'+sub(n-1),a===0],[334,30,95,'R'+sub(n-1),a<=1],[270,83,100,'E',a===1],[270,132,100,'⊕ K'+sub(n),a===2],[270,181,100,'S₁ … S₈',a===3],[270,230,100,'P',a===4],[80,230,65,'⊕',a===5],[80,294,95,'L'+sub(n),a===5],[334,294,95,'R'+sub(n),a===5]],[
+ draw([[80,30,95,'L'+sub(n-1),a===0],[334,30,95,'R'+sub(n-1),a<=1],[270,83,100,'E',a===1],[270,132,100,'⊕ K'+sub(data.rounds[n-1].number),a===2],[270,181,100,'S₁ … S₈',a===3],[270,230,100,'P',a===4],[80,230,65,'⊕',a===5],[80,294,95,'L'+sub(n),a===5],[334,294,95,'R'+sub(n),a===5]],[
  ['M334 47V57H270V64',a===1],['M270 100V113',a===2],['M270 149V162',a===3],['M270 198V211',a===4],['M220 230H115',a===5],['M80 47V211',a===5],['M80 247L334 275',a===5],['M334 57V248L80 275',a===5]]);
 }
 function display(b){return $('format').selectedIndex?b.match(/.{1,4}/g).join(' '):hex(b)}
 function render(){
  const first=step===0,last=step===97,n=first?0:last?17:Math.floor((step-1)/6)+1,j=(step-1)%6;
+ $('station').options[17].text='Ziel · '+outputName();
  $('station').selectedIndex=n;
+ $('inputLabel').textContent=inputName()+' in Hex';
+ $('reverse').textContent=decrypt?'Ergebnis wieder verschlüsseln':'Ergebnis entschlüsseln';
+ $('direction').textContent=decrypt?'Entschlüsseln · Der Geheimtext ist jetzt die Eingabe. Das Netzwerk verwendet die Rundenschlüssel von K16 bis K1.':'Verschlüsseln · Das Netzwerk verwendet die Rundenschlüssel von K1 bis K16.';
  let title,desc,rows;
- if(first){title='Den Block teilen';desc='Die Eingangspermutation ordnet die 64 Bits neu. Bit 58 des Klartexts wird zum ersten Bit, Bit 50 zum zweiten. Die ersten 32 Bits bilden L₀, die übrigen R₀.';rows=[['Klartext',bits(plain)],['Linke Hälfte L₀',data.rounds[0].l],['Rechte Hälfte R₀',data.rounds[0].r]];}
- else if(last){title='Den Geheimtext ablesen';desc='Setze nach Runde 16 zuerst die rechte, dann die linke Hälfte ein. Die inverse Eingangspermutation bringt die Bitpositionen in die ursprüngliche Anordnung zurück.';rows=[['R₁₆ vor L₁₆',data.pre],['Geheimtext · 64 Bit',bits(data.result)]];}
+ if(first){title='Den Block teilen';desc='Die Eingangspermutation ordnet die 64 Bits neu. Bit 58 des Eingabeblocks wird zum ersten Bit, Bit 50 zum zweiten. Die ersten 32 Bits bilden L₀, die übrigen R₀.';rows=[[inputName(),bits(plain)],['Linke Hälfte L₀',data.rounds[0].l],['Rechte Hälfte R₀',data.rounds[0].r]];}
+ else if(last){title='Den '+outputName()+' ablesen';desc='Setze nach Runde 16 zuerst die rechte, dann die linke Hälfte ein. Die inverse Eingangspermutation bringt die Bitpositionen in die ursprüngliche Anordnung zurück.';rows=[['R₁₆ vor L₁₆',data.pre],[outputName()+' · 64 Bit',bits(data.result)]];}
  else {const t=data.rounds[n-1];title=names[j];
  desc=['Die rechte Hälfte nimmt zwei Wege. Sie wird direkt zur nächsten linken Hälfte. Eine Kopie läuft durch die Rundenfunktion und bestimmt mit, wie sich die nächste rechte Hälfte ändert.',
  'E liest aus 32 Bits acht Gruppen zu je sechs Bits. Für die erste Gruppe liest E die Positionen 32, 1, 2, 3, 4 und 5. Die Randbits benachbarter Gruppen überlappen.',
- 'Der Schlüsselplan dreht seine beiden 28-Bit-Hälften in dieser Runde um '+t.shift+' Position(en) nach links. PC-2 wählt daraus 48 Bits für den Rundenschlüssel. XOR liefert an jeder Stelle eine 1, wenn sich die beiden Eingabebits unterscheiden.',
+ decrypt?'Runde '+n+' verwendet K'+t.number+' aus der Verschlüsselung. Dieselbe rechte Hälfte und derselbe Rundenschlüssel liefern wieder denselben Wert F.':'Der Schlüsselplan dreht seine beiden 28-Bit-Hälften in dieser Runde um '+t.shift+' Position(en) nach links. PC-2 wählt daraus 48 Bits für den Rundenschlüssel. XOR liefert an jeder Stelle eine 1, wenn sich die beiden Eingabebits unterscheiden.',
  'Jede der acht S-Boxen übersetzt sechs Bits in vier. Die beiden äußeren Bits wählen die Zeile, die vier inneren die Spalte. Die Zählung beginnt bei 0.',
  'P verteilt die 32 Ausgabebits der S-Boxen auf neue Positionen. Das erste Bit kommt von Position 16, das zweite von Position 7. Damit ist die Rundenfunktion F fertig.',
  'Die bisherige rechte Hälfte wird links weitergereicht. Rechts steht jetzt die bisherige linke Hälfte XOR F. Verfolge beide Leitungen zu den Ausgängen.'][j];
- rows=[[['Links hinein',t.l],['Rechts hinein',t.r]],[['Rechts · 32 Bit',t.r],['E(Rechts) · 48 Bit',t.exp]],[['Expansion',t.exp],['Rundenschlüssel K'+n,t.sub],['Expansion ⊕ Rundenschlüssel',t.mix]],[['Eingabe · 48 Bit',t.mix],['Acht Ausgaben · 32 Bit',t.s]],[['Vor P',t.s],['Nach P · F',t.f]],[['Links bisher',t.l],['F',t.f],['Links neu = rechts bisher',t.r],['Rechts neu = links bisher ⊕ F',t.next]]][j];
+ rows=[[['Links hinein',t.l],['Rechts hinein',t.r]],[['Rechts · 32 Bit',t.r],['E(Rechts) · 48 Bit',t.exp]],[['Expansion',t.exp],['Rundenschlüssel K'+t.number,t.sub],['Expansion ⊕ Rundenschlüssel',t.mix]],[['Eingabe · 48 Bit',t.mix],['Acht Ausgaben · 32 Bit',t.s]],[['Vor P',t.s],['Nach P · F',t.f]],[['Links bisher',t.l],['F',t.f],['Links neu = rechts bisher',t.r],['Rechts neu = links bisher ⊕ F',t.next]]][j];
+ if(decrypt && j===5) desc='So wird Verschlüsselungsrunde '+t.number+' rückgängig: Beim Verschlüsseln entstand '+display(t.l)+' aus '+display(t.next)+' ⊕ '+display(t.f)+'. Ein zweites XOR mit demselben F ergibt wieder '+display(t.next)+'. Die andere Hälfte wird unverändert weitergereicht.';
  if(j===3){const i=$('box').selectedIndex,b=t.boxes[i];$('boxText').innerHTML='<code><b>'+b.group[0]+'</b>'+b.group.slice(1,5)+'<b>'+b.group[5]+'</b></code> · Zeile '+b.row+', Spalte '+b.col+' ergibt '+parseInt(b.out,2)+' (<code>'+b.out+'</code>).';}
  }
  $('diagramTitle').textContent=first?'Eingangspermutation':last?'Ausgangspermutation':'Feistelrunde '+n;
@@ -87,4 +99,13 @@ function render(){
 $('forward').onclick=()=>{step=(step+1)%98;render()};$('back').onclick=()=>{step=Math.max(0,step-1);render()};
 $('station').onchange=()=>{const n=$('station').selectedIndex;step=n===0?0:1+(n-1)*6;render()};
 $('box').onchange=$('format').onchange=render;
-$('form').onsubmit=e=>{e.preventDefault();plain=$('block').value;data=trace(plain,$('key').value);step=0;render()};render();</script></html>
+$('reverse').onclick=()=>{
+ plain=data.result;
+ decrypt=!decrypt;
+ $('block').value=plain;
+ $('key').value=activeKey;
+ data=trace(plain,activeKey,decrypt);
+ step=0;
+ render();
+};
+$('form').onsubmit=e=>{e.preventDefault();plain=$('block').value;activeKey=$('key').value;data=trace(plain,activeKey,decrypt);step=0;render()};render();</script></html>
