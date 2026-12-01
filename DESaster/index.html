@@ -1,13 +1,16 @@
 <!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DESaster · Feistel-Simulator</title><style>
 :root{color-scheme:dark;--bg:#101820;--panel:#17232d;--line:#354754;--mint:#78ebc2;--gold:#ffcb78;--soft:#b6c8d1}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eff7f8;font:1rem/1.55 system-ui,sans-serif}header,main,footer{max-width:1180px;margin:auto;padding:20px clamp(16px,4vw,48px)}header{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);align-items:center}header b,small,.eyebrow,code{font-family:Consolas,monospace}header b{letter-spacing:.08em}header span,.eyebrow{color:var(--mint)}h1{font-size:clamp(3.2rem,7vw,5.7rem);line-height:1;margin:20px 0 8px;letter-spacing:-.07em}h1 i{font-style:normal;color:var(--mint)}h2{font-size:1.55rem;letter-spacing:-.035em;margin:.2em 0}p{color:var(--soft);margin:.5em 0 1em}.layout{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}.card,details{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:clamp(16px,2.4vw,28px);min-width:0}.diagram{background-color:#14212a;background-image:radial-gradient(#344752 1px,transparent 1px);background-size:18px 18px}.bar,.nav,form{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.bar{justify-content:space-between;margin:22px 0 12px}.nav{justify-content:space-between;margin-top:18px}button,input,select{font:inherit;border:1px solid #55707f;background:#14212b;color:inherit;border-radius:8px;padding:8px 13px}button,select,summary{cursor:pointer}button:disabled{opacity:.35;cursor:default}button.primary{background:var(--mint);color:#11251f;font-weight:700}button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.rows{display:grid;gap:8px}.value{padding:9px 12px;background:#0e1921;border-left:3px solid var(--mint);border-radius:4px}.value small{display:block;color:var(--soft)}code{font-size:1.05rem;overflow-wrap:anywhere;letter-spacing:.045em}.diagram svg{width:100%;display:block;max-height:380px}.eyebrow{font-size:.86rem;letter-spacing:.08em}.legend{font-size:.88rem;margin:10px 0 0}details{margin-top:16px}summary{font-weight:bold}form{align-items:end;margin-top:14px}label{display:grid;gap:4px}input{font-family:monospace;width:19ch}footer,a{color:var(--soft)}footer{font-size:.9rem}.sbox{padding:10px 0}.sbox b{color:var(--gold)}.track{height:5px;background:#34424b;margin:14px 0}.track span{height:100%;display:block;background:var(--mint)}@media(max-width:750px){.layout{grid-template-columns:1fr}header{font-size:.85rem}.bar{align-items:start}.diagram svg{max-height:300px}} 
-[hidden]{display:none!important}.labs{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.wirecard{background:#101b23;border:1px solid var(--line);border-radius:12px;padding:12px}.wirecard svg{width:100%;height:auto}.bitgroup{white-space:nowrap;margin-right:.45em;display:inline-block}mark{color:#101820;background:var(--gold);font-weight:bold}.history{display:flex;gap:4px;align-items:end;overflow-x:auto;padding:6px 0}.history button{min-width:36px;padding:0 3px;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent}.history button[aria-pressed=true]{border-color:white}.history i{display:block;width:60%;margin:0 auto 3px;background:var(--mint)}#practice input{width:min(100%,36ch)}#practice{margin-top:12px}.feedback{color:var(--gold)}@media(max-width:720px){.twins{grid-template-columns:1fr}}</style><header><b><span>⊕</span> GinuX42</b><small>Kryptografie-Labor</small></header><main><h1>DES<i>aster</i></h1><p>Verfolge einen 64-Bit-Block durch das Feistelnetzwerk. Jeder Draht im Schaltbild gehört zu einem Wert, den du selbst nachrechnen kannst.</p>
+[hidden]{display:none!important}.labs{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.wirecard{background:#101b23;border:1px solid var(--line);border-radius:12px;padding:12px}.wirecard svg{width:100%;height:auto}.bitgroup{white-space:nowrap;margin-right:.45em;display:inline-block}mark{color:#101820;background:var(--gold);font-weight:bold}.history{display:flex;gap:4px;align-items:end;overflow-x:auto;padding:6px 0}.history button{min-width:36px;padding:0 3px;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent}.history button[aria-pressed=true]{border-color:white}.history i{display:block;width:60%;margin:0 auto 3px;background:var(--mint)}#practice input{width:min(100%,36ch)}#practice{margin-top:12px}.feedback{color:var(--gold)}@media(max-width:720px){.twins{grid-template-columns:1fr}}#modes{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}#modes button[aria-pressed=true],#lesson button[aria-pressed=true]{background:var(--mint);color:#11251f;font-weight:700}#lesson .layout{margin-top:16px}#lesson code{color:var(--mint)}#lesson .given{display:flex;flex-wrap:wrap;gap:12px}#lesson .given b{display:block;font:1.15rem Consolas,monospace;letter-spacing:.1em}#lesson .worked{margin:18px 0;border-left:3px solid var(--mint);padding:10px 14px;background:#101b23}#lesson .worked code{font-size:clamp(1.05rem,3vw,1.45rem)}#lesson ol{padding-left:1.4em}#lesson li{padding:.15em 0}#lesson input{width:13ch}#lesson .nav{justify-content:flex-start}#lesson .registers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.registers small{display:block}.registers code{white-space:nowrap}#checkText{min-height:1.5em}</style><header><b><span>⊕</span> GinuX42</b><small>Kryptografie-Labor</small></header><main><h1>DES<i>aster</i></h1><nav id="modes" aria-label="Betriebsart"><button id="demoMode" aria-pressed="true" aria-controls="demo">Demo · DES</button><button id="learnMode" aria-pressed="false" aria-controls="lesson">Lernmodus · Feistel von Hand</button></nav><section id="demo"><p>Verfolge einen 64-Bit-Block durch das Feistelnetzwerk. Jeder Draht im Schaltbild gehört zu einem Wert, den du selbst nachrechnen kannst.</p>
 <div class="bar"><button id="reverse">Ergebnis entschlüsseln</button><label>Station<select id="station"></select></label><label>Werte anzeigen<select id="format"><option>Hexadezimal</option><option>Binär</option></select></label></div>
 <p id="direction" aria-live="polite"></p><div class="labs"><button id="compareToggle" aria-expanded="false" aria-controls="comparison">Ein Bit kippen</button><button id="quizJump">Rundenausgang vorhersagen</button></div>
 <section id="comparison" class="card" hidden><h2>Ein Bit kippen</h2><p>Beide Läufe verwenden denselben Schlüssel. Wähle eine Bitposition im Eingabeblock und vergleiche die Runden. Bit 1 steht ganz links. Gold und Fettdruck markieren Unterschiede.</p><div class="bar"><label>Bitposition<select id="bitPosition"></select></label><label>Vergleichsrunde<select id="compareRound"></select></label></div><div class="twins" id="twins"></div><p id="distance" aria-live="polite"></p><div id="history" class="history" aria-label="Unterschiedliche Ausgabebits je Runde"></div><small>Balkenhöhe = Zahl unterschiedlicher Bits nach der jeweiligen Runde. Ein Klick wählt die Runde.</small></section>
 <div class="layout"><section class="card diagram"><div class="eyebrow">SIGNALFLUSS</div><h2 id="diagramTitle"></h2><svg id="svg" viewBox="0 0 480 315" role="img" aria-labelledby="diagramTitle"></svg><p class="legend">Mint zeigt den aktiven Rechenweg. Pfeile geben die Leserichtung an.</p></section>
 <section class="card"><small class="eyebrow" id="counter"></small><div class="track"><span id="progress"></span></div><div aria-live="polite"><h2 id="title"></h2><p id="desc"></p></div><div class="rows" id="values"></div><form id="practice" hidden><label>Welcher Wert steht gleich links?<input id="guess" autocomplete="off" spellcheck="false" required></label><button>Prüfen</button><p class="feedback" id="feedback" role="status"></p></form><div id="boxView" class="sbox" hidden><label>S-Box untersuchen<select id="box"></select></label><div id="boxText"></div></div><div class="nav"><button id="back">Zurück</button><button class="primary" id="forward">Weiter</button></div></section></div>
 <details><summary>Eingabeblock und Schlüssel ändern</summary><form id="form"><label><span id="inputLabel">Klartext in Hex</span><input id="block" required pattern="[0-9A-Fa-f]{16}" maxlength="16" value="0123456789ABCDEF"></label><label>Schlüssel in Hex<input id="key" required pattern="[0-9A-Fa-f]{16}" maxlength="16" value="133457799BBCDFF1"></label><button>Neu berechnen</button></form><p>Je 16 Hexziffern (0–9, A–F) ergeben 64 Bit. Beim Schlüssel verwendet DES 56 Bit für die Berechnung. Jedes achte Bit dient der Parität.</p></details>
-</main><footer>DES dient hier als historisches Lehrbeispiel. <a href="https://csrc.nist.gov/pubs/fips/46-3/final">Algorithmus und Tabellen bei NIST</a></footer><script>const IP=[58,50,42,34,26,18,10,2,60,52,44,36,28,20,12,4,62,54,46,38,30,22,14,6,64,56,48,40,32,24,16,8,57,49,41,33,25,17,9,1,59,51,43,35,27,19,11,3,61,53,45,37,29,21,13,5,63,55,47,39,31,23,15,7];
+</section><section id="lesson" hidden><h2>Feistel von Hand</h2><p>Verschlüssele einen 8-Bit-Block in zwei Runden. Dieses vereinfachte Feistelmodell hat eine eigene Rundenfunktion und zwei vorgegebene Schlüssel. So kannst du jeden Wert auf Papier berechnen.</p>
+<div class="labs"><button id="guideMode" aria-pressed="true">Tutorial</button><button id="examMode" aria-pressed="false">Klausurübung</button></div>
+<div class="layout"><aside class="card"><small class="eyebrow">AUFGABENBLATT</small><h2>Gegeben</h2><div class="given" id="givens"></div><h3>Rechenregeln</h3><ol><li>Teile den Block in zwei Hälften mit je vier Bits.</li><li>Bilde <code>M = R ⊕ K</code> mit dem Schlüssel der aktuellen Runde. XOR ergibt bei verschiedenen Bits eine 1, bei gleichen eine 0.</li><li>Rotiere M um eine Stelle nach links. Das erste Bit wandert ans Ende. Das Ergebnis heißt F.</li><li>Übernimm <code>L neu = R</code> und berechne <code>R neu = L ⊕ F</code>. Verwende jeweils die bisherigen Hälften.</li><li>Nach Runde 2 lautet die Ausgabe dieses Modells <code>R₂ ‖ L₂</code>. Das Zeichen ‖ verbindet die beiden Bitfolgen.</li></ol><h3>Dein Rechenprotokoll</h3><div id="ledger" class="registers"></div></aside>
+<section class="card"><small id="lessonCount" class="eyebrow"></small><h2 id="lessonTitle"></h2><p id="lessonPrompt"></p><div id="worked" class="worked"></div><form id="bitAnswer"><label id="answerLabel">Dein Ergebnis in Binär<input id="answerBits" autocomplete="off" spellcheck="false" required></label><button class="primary">Antwort prüfen</button></form><p id="checkText" role="status"></p><div class="nav"><button id="lessonBack">Zurück</button><button id="lessonNext" class="primary">Weiter</button><button id="newExercise" hidden>Neue Aufgabe</button></div></section></div></section></main><footer>DES dient hier als historisches Lehrbeispiel. <a href="https://csrc.nist.gov/pubs/fips/46-3/final">Algorithmus und Tabellen bei NIST</a></footer><script>const IP=[58,50,42,34,26,18,10,2,60,52,44,36,28,20,12,4,62,54,46,38,30,22,14,6,64,56,48,40,32,24,16,8,57,49,41,33,25,17,9,1,59,51,43,35,27,19,11,3,61,53,45,37,29,21,13,5,63,55,47,39,31,23,15,7];
 const FP=Array.from({length:64},(_,i)=>IP.indexOf(i+1)+1);
 const PC1=[57,49,41,33,25,17,9,1,58,50,42,34,26,18,10,2,59,51,43,35,27,19,11,3,60,52,44,36,63,55,47,39,31,23,15,7,62,54,46,38,30,22,14,6,61,53,45,37,29,21,13,5,28,20,12,4];
 const PC2=[14,17,11,24,1,5,3,28,15,6,21,10,23,19,12,4,26,8,16,7,27,20,13,2,41,52,31,37,47,55,30,40,51,45,33,48,44,49,39,56,34,53,46,42,50,36,29,32];
@@ -167,4 +170,73 @@ $('reverse').onclick=()=>{
  step=0;
  render();
 };
-$('form').onsubmit=e=>{e.preventDefault();clearQuiz();plain=$('block').value;activeKey=$('key').value;data=trace(plain,activeKey,decrypt);step=0;render()};render();</script></html>
+$('form').onsubmit=e=>{e.preventDefault();clearQuiz();plain=$('block').value;activeKey=$('key').value;data=trace(plain,activeKey,decrypt);step=0;render()};render();
+// Two-round teaching model. Its round function is intentionally small enough for pencil and paper.
+const fixedExample={block:'10110110',keys:['1001','0101']};
+function lessonSteps({block,keys}){
+ let l=block.slice(0,4),r=block.slice(4);
+ const steps=[];
+ function add(label,title,prompt,expression,value,explanation){
+  steps.push({label,title,prompt,expression,value,explanation});
+ }
+ add('L₀','Linke Hälfte ablesen','Welche vier Bits bilden L₀?',block.slice(0,4)+' | '+block.slice(4),l,'Lies die ersten vier Stellen von links. Auch führende Nullen gehören zur Hälfte.');
+ add('R₀','Rechte Hälfte ablesen','Welche vier Bits bilden R₀?',block.slice(0,4)+' | '+block.slice(4),r,'Die letzten vier Stellen bilden den rechten Eingang der ersten Runde.');
+ keys.forEach((key,i)=>{
+  const n=i+1, idx=['₀','₁','₂'],suffix=idx[n],prev=idx[i],mix=xor(r,key),f=rot(mix,1),next=xor(l,f);
+  const title='Runde '+n+' · ';
+  add('M'+suffix,title+'Schlüssel einmischen','Berechne R'+prev+' ⊕ K'+suffix+'. Vergleiche die Bits spaltenweise.',r+' ⊕ '+key,mix,'Von links nach rechts: '+Array.from(r,(bit,j)=>bit+' ⊕ '+key[j]+' = '+mix[j]).join(' · ')+'.');
+  add('F'+suffix,title+'Bits rotieren','Rotiere M'+suffix+' um eine Stelle nach links.',mix.slice(0,1)+' | '+mix.slice(1),f,'Die letzten drei Bits '+mix.slice(1)+' rücken nach links. Hänge das erste Bit '+mix[0]+' rechts an.');
+  add('L'+suffix,title+'linken Ausgang bestimmen','Welcher Wert steht nach dem Tausch links?', 'L'+suffix+' = R'+prev,r,'Die bisherige rechte Hälfte wird unverändert zur neuen linken Hälfte.');
+  add('R'+suffix,title+'rechten Ausgang berechnen','Verknüpfe die bisherige linke Hälfte L'+prev+' mit F'+suffix+' durch XOR.',l+' ⊕ '+f,next,'Nutze L'+prev+' aus dem Rundeneingang. '+(i===0?'Mit den beiden neuen Hälften beginnt Runde 2.':'Damit sind beide Runden abgeschlossen.'));
+  l=r;r=next;
+ });
+ add('Ausgabe','Geheimtext zusammensetzen','Gib zuerst R₂ und danach L₂ ein. Wie lautet der 8-Bit-Geheimtext?',r+' ‖ '+l,r+l,'Die zwei Vierergruppen ergeben zusammen acht Bits.');
+ return steps;
+}
+const activities={
+ guide:{task:fixedExample,index:0,done:0},
+ exam:{task:null,index:0,done:0}
+};
+let activity='guide';
+function newTask(){
+ const bin=(v,n)=>v.toString(2).padStart(n,'0');
+ const block=bin(Math.floor(Math.random()*256),8);
+ const k=Math.floor(Math.random()*16);
+ return {block,keys:[bin(k,4),bin((k+1+Math.floor(Math.random()*15))%16,4)]};
+}
+function lessonView(message=''){
+ const state=activities[activity],exam=activity==='exam',steps=lessonSteps(state.task),row=steps[state.index];
+ const completed=exam && state.done===steps.length,show=!exam||state.index<state.done;
+ $('guideMode').setAttribute('aria-pressed',String(!exam));$('examMode').setAttribute('aria-pressed',String(exam));
+ $('givens').innerHTML=['Eingabeblock','K₁','K₂'].map((name,i)=>'<div class="value"><small>'+name+'</small><b>'+[state.task.block,...state.task.keys][i]+'</b></div>').join('');
+ $('lessonCount').textContent=(exam?'KLAUSURÜBUNG':'TUTORIAL')+' · SCHRITT '+(state.index+1)+' / '+steps.length;
+ $('lessonTitle').textContent=row.title;$('lessonPrompt').textContent=row.prompt;
+ $('worked').hidden=!show;
+ $('worked').innerHTML=show?'<code>'+row.expression+' → '+row.value+'</code><p>'+row.explanation+'</p>':'';
+ $('ledger').innerHTML=steps.slice(0,state.index+(show?1:0)).map(item=>'<div class="value"><small>'+item.label+'</small><code>'+item.value+'</code></div>').join('')||'Deine bestätigten Ergebnisse erscheinen hier.';
+ $('bitAnswer').hidden=show;$('answerBits').value='';$('answerBits').placeholder=row.value.length+' Bits';
+ $('checkText').textContent=message||(completed&&state.index===steps.length-1?'Geschafft. Du hast beide Runden und den Geheimtext selbst berechnet.':'');
+ $('lessonBack').disabled=state.index===0;$('lessonNext').hidden=!show||(exam&&state.index===steps.length-1);
+ $('lessonNext').textContent=state.index===steps.length-1?'Zur Klausurübung':'Weiter';
+ $('newExercise').hidden=!exam;
+}
+function chooseActivity(value){
+ activity=value;if(!activities.exam.task)activities.exam.task=newTask();lessonView();
+}
+function chooseMode(learn){
+ $('demo').hidden=learn;$('lesson').hidden=!learn;
+ $('demoMode').setAttribute('aria-pressed',String(!learn));$('learnMode').setAttribute('aria-pressed',String(learn));
+ if(learn) lessonView();
+}
+$('learnMode').onclick=()=>chooseMode(true);$('demoMode').onclick=()=>chooseMode(false);
+$('guideMode').onclick=()=>chooseActivity('guide');$('examMode').onclick=()=>chooseActivity('exam');
+$('newExercise').onclick=()=>{activities.exam={task:newTask(),index:0,done:0};lessonView()};
+$('lessonBack').onclick=()=>{activities[activity].index--;lessonView()};
+$('lessonNext').onclick=()=>{const state=activities[activity];if(state.index===lessonSteps(state.task).length-1){chooseActivity('exam');return}state.index++;lessonView();if(!$('bitAnswer').hidden)$('answerBits').focus()};
+$('bitAnswer').onsubmit=e=>{
+ e.preventDefault();const state=activities.exam,row=lessonSteps(state.task)[state.index],guess=$('answerBits').value.trim().replace(/\s/g,'');
+ if(!new RegExp('^[01]{'+row.value.length+'}$').test(guess)){$('checkText').textContent='Gib genau '+row.value.length+' Bits aus 0 und 1 ein. Führende Nullen zählen mit.';return}
+ if(guess!==row.value){const pos=Array.from(guess).findIndex((bit,i)=>bit!==row.value[i])+1;$('checkText').textContent='Prüfe Bit '+pos+' von links noch einmal.';return}
+ state.done=state.index+1;lessonView(state.done===lessonSteps(state.task).length?'Geschafft! Alle elf Schritte sind richtig.':'Richtig. Dein Wert steht jetzt im Rechenprotokoll.');
+ if(!$('lessonNext').hidden)$('lessonNext').focus();
+};</script></html>
