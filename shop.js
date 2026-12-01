@@ -1,13 +1,13 @@
 "use strict";
 
 const byId = (id) => document.getElementById(id);
-const values = { sql: 50, sqlfix: 25, xss: 50, xssfix: 25, case: 50 };
+const values = { sql: 50, sqlfix: 25, xss: 50, xssfix: 25, case: 50, mail: 25, mfa: 25, rights: 25, backup: 25 };
 const maximum = Object.values(values).reduce((sum, value) => sum + value, 0);
 const repairs = {
   sqlfix: { puzzle: "sql", choice: "parameter", input: "search" },
   xssfix: { puzzle: "xss", choice: "text", input: "entry" }
 };
-const keys = ["sql", "xss", "case", ...Object.keys(repairs).flatMap(id =>
+const keys = [...Object.keys(values).filter(id => !repairs[id]), ...Object.keys(repairs).flatMap(id =>
   ["active", "command", "normal"].map(step => id + "-" + step))];
 const prefix = "kugelkrawall.spiel.v1.";
 const solved = new Set();
@@ -45,9 +45,13 @@ function complete(id) {
 
 function showProgress() {
   let points = 0;
+  let count = 0;
   for (const [id, value] of Object.entries(values)) {
     const done = complete(id);
-    if (done) points += value;
+    if (done) {
+      points += value;
+      count += 1;
+    }
     byId(id + "-score").textContent = (done ? value : 0) + " / " + value;
     byId(id + "-chip").textContent = (done ? "Gelöst · " : "") + value + " Pkt.";
     byId(id + "-chip").classList.toggle("done", done);
@@ -64,7 +68,9 @@ function showProgress() {
   }
   byId("total").textContent = points;
   byId("header-score").textContent = points + " / " + maximum + " Pkt.";
-  byId("progress-copy").textContent = points === maximum ? "Alle fünf Aufgaben gelöst!" :
+  byId("shift-count").textContent = count + " von " + Object.keys(values).length + " Aufgaben gelöst";
+  byId("shift-progress").value = count;
+  byId("progress-copy").textContent = points === maximum ? "Alle neun Aufgaben gelöst!" :
     points === 0 ? "Beginnen Sie mit der Sortensuche." : "Folgen Sie den offenen Aufgaben. Jede Lösung zählt einmal.";
   if (!canSave) byId("storage-note").textContent = "Der Browserspeicher ist gesperrt. Die Punkte gelten für diese geöffnete Seite.";
 }
@@ -205,12 +211,13 @@ function resetRound() {
   }
   solved.clear();
   activeSearch = "";
-  for (const id of [...Object.keys(repairs), "case"]) {
+  for (const id of [...Object.keys(repairs), "case", "mail", "mfa", "rights", "backup"]) {
     byId(id + "-form").reset();
     byId(id + "-feedback").textContent = "";
   }
   byId("search-form").reset();
   byId("guest-form").reset();
+  resetPreview();
   byId("search-result").textContent = "Die Kasse durchsucht die drei Sorten in der Theke.";
   byId("guest-result").textContent = "";
   byId("last-entry").textContent = "Das Gästebuch ist noch leer.";
@@ -284,11 +291,96 @@ window.addEventListener("storage", event => {
   showProgress();
   restoreStationViews();
   if (!solved.size) {
+    resetPreview();
+    for (const id of ["mail", "mfa", "rights", "backup"]) {
+      byId(id + "-form").reset();
+      byId(id + "-feedback").textContent = "";
+    }
     byId("case-feedback").textContent = "";
     byId("last-entry").textContent = "Das Gästebuch ist noch leer.";
     byId("guest-result").textContent = "";
   }
 });
+// Die Schichtfälle bewerten ausschließlich lokale, erfundene Shopdaten.
+function checkMail() {
+  if (byId("mail-message").value !== "b") return "Vergleichen Sie beide Absender mit der Domain im Lieferantenbuch. Wer fordert neue Zahlungsdaten?";
+  if (byId("mail-contact").value !== "book") return "Die auffällige Nachricht stimmt. Welcher Kontaktweg stammt aus einer unabhängigen Quelle?";
+  return "";
+}
+
+function checkSignIns() {
+  if (byId("mfa-known").value !== "approve") return "Prüfen Sie den Vorgang um 09:12 Uhr. Wer hat die Anmeldung begonnen, und stimmen Kasse und Prüfnummer überein?";
+  if (byId("mfa-unknown").value !== "report") return "Die erste Freigabe passt. Um 09:44 Uhr waren Sie in der Pause. Beachten Sie die Melderegel für fremde Anfragen.";
+  return "";
+}
+
+function checkRights() {
+  if (byId("rights-edit").checked || byId("rights-staff").checked) return "Der Ausweis enthält Aufgaben der Schichtleitung. Entfernen Sie diese Rechte.";
+  if (!byId("rights-prices").checked || !byId("rights-sale").checked) return "Sam muss sowohl Preise nachsehen als auch Verkäufe buchen können. Prüfen Sie beide Tätigkeiten.";
+  if (byId("rights-end").value !== "shift") return "Die Rechte passen. Vergleichen Sie jetzt das Ablaufdatum mit dem Ende der vereinbarten Schicht.";
+  return "";
+}
+
+const snapshots = {
+  early: [["Disco-Kirsche", "2,40"], ["Mango-Moshpit", "2,20"], ["Minzverstärker", "2,50"]],
+  target: [["Disco-Kirsche", "2,40"], ["Mango-Moshpit", "2,30"], ["Minzverstärker", "2,50"]],
+  late: [["Disco-Kirsche", "2,40"], ["Mango-Moshpit", "2,30"]]
+};
+let loadedSnapshot = "";
+
+function clearPreview() {
+  loadedSnapshot = "";
+  byId("backup-price").value = "";
+  byId("backup-preview").textContent = "Noch keine Testkopie geladen.";
+  byId("backup-feedback").textContent = "";
+}
+
+function resetPreview() {
+  byId("backup-version").value = "";
+  clearPreview();
+}
+
+byId("backup-version").addEventListener("change", clearPreview);
+byId("backup-load").addEventListener("click", () => {
+  clearPreview();
+  const selected = byId("backup-version").value;
+  if (!Object.hasOwn(snapshots, selected)) {
+    byId("backup-feedback").textContent = "Wählen Sie zuerst eine Sicherung.";
+    return;
+  }
+  loadedSnapshot = selected;
+  const rows = snapshots[selected].map(([name, price]) => name + " · " + price + " €");
+  byId("backup-preview").textContent = rows.join("\n");
+});
+
+function checkBackup() {
+  if (!loadedSnapshot || loadedSnapshot !== byId("backup-version").value) return "Laden Sie die ausgewählte Sicherung zuerst als Testkopie.";
+  if (snapshots[loadedSnapshot].length !== 3) return "In dieser Kopie fehlt die Minzsorte. Prüfen Sie einen früheren Stand.";
+  if (loadedSnapshot === "early") return "Alle Sorten sind da. Vergleichen Sie den Mango-Preis mit der Änderung um 10:10 Uhr.";
+  const price = byId("backup-price").value.trim().replace(/\s*€$/, "").trim();
+  if (!/^2[.,]30?$/.test(price)) return "Die Kopie passt. Lesen Sie den Mango-Preis in Ihrer Testkarte noch einmal.";
+  return "";
+}
+
+const shiftChecks = { mail: checkMail, mfa: checkSignIns, rights: checkRights, backup: checkBackup };
+for (const [id, check] of Object.entries(shiftChecks)) {
+  byId(id + "-form").addEventListener("submit", event => {
+    event.preventDefault();
+    const hint = check();
+    byId(id + "-feedback").textContent = hint || ("Auftrag gelöst. " + award(id));
+  });
+}
+
+function openSection(hash) {
+  const target = byId(hash.slice(1));
+  if (target && target.tagName === "DETAILS") target.open = true;
+}
+
+for (const link of document.querySelectorAll('a[href^="#"]')) {
+  link.addEventListener("click", () => openSection(link.hash));
+}
+window.addEventListener("hashchange", () => openSection(window.location.hash));
+openSection(window.location.hash);
 syncProgress();
 showProgress();
 restoreStationViews();

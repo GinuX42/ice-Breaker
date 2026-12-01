@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fcf6e8">
-  <meta name="description" content="Ein fiktiver Eisshop für den Web-Unterricht. Finden Sie eine Geheimsorte, reparieren Sie die Sortensuche und das Gästebuch und lösen Sie den Fall an der Eistafel.">
+  <meta name="description" content="Ein fiktiver Eisshop für den Web-Unterricht. Neun Aufgaben zu IT-Sicherheit für Einsteiger, mit Tutorial und lokalem Spielstand.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
   <title>ice-Breaker · Eistheke &amp; Rätsel</title>
   <link rel="icon" href="kugel.png">
@@ -16,26 +16,41 @@
   <header class="mast">
     <div class="wrap mast-inner">
       <a class="brand" href="#inhalt" aria-label="ice-Breaker, Startseite"><span class="cone-mark" aria-hidden="true"></span>ice-Breaker</a>
-      <nav aria-label="Shopnavigation"><a href="#eiskarte">Eiskarte</a><a href="#raetsel">Rätsel</a><a href="#gaestebuch">Gästebuch</a><a href="#schichtwechsel">Schichtwechsel</a></nav>
-      <a class="score" href="#spielstand"><span aria-hidden="true">★</span> <span id="header-score">0 / 200 Pkt.</span></a>
+      <nav aria-label="Shopnavigation"><a href="#plan">Schichtplan</a><a href="#eiskarte">Eiskarte</a><a href="#dienst">Sicherheitsdienst</a><a href="#tutorial">Tutorial</a></nav>
+      <a class="score" href="#spielstand"><span aria-hidden="true">★</span> <span id="header-score">0 / 300 Pkt.</span></a>
     </div>
   </header>
   <main id="inhalt">
     <div class="wrap">
       <section class="hero" aria-labelledby="title">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="line"></span> Eisdiele &amp; Websecurity-Spiel</p>
+          <p class="eyebrow"><span class="line"></span> IT-Sicherheit für Einsteiger</p>
           <h1 id="title">Eis mit<br><em>Geheimnis.</em></h1>
-          <p class="lede">Drei Sorten stehen in der Theke. Eine vierte kennt nur das Lager. Entdecken Sie die vierte Sorte, untersuchen Sie das Gästebuch und reparieren Sie beide Stationen. Zum Schluss lösen Sie zu zweit einen Fall an der Eistafel.</p>
-          <div class="hero-actions"><a class="button cherry" href="#raetsel">Erstes Rätsel starten</a><a class="text-link" href="#eiskarte">Eiskarte ansehen</a></div>
-          <p class="meta">2 Rätsel + 2 Reparaturen + 1 Partnerfall <span>•</span> 200 Punkte <span>•</span> Ohne Anmeldung</p>
+          <p class="lede">Eine Sorte liegt im Geheimlager, an der Kasse wartet eine falsche Liefermail. Übernehmen Sie die Schicht und finden Sie heraus, wie Sie den Eisladen schützen.</p>
+          <div class="hero-actions"><a class="button cherry" href="#raetsel">Erstes Rätsel starten</a><a class="text-link" href="#tutorial">Mit Tutorial starten</a></div>
+          <p class="meta">9 Aufgaben <span>·</span> 300 Punkte <span>•</span> Ohne Anmeldung</p>
         </div>
-        <figure class="window">
-          <div class="awning" aria-hidden="true"></div>
-          <img class="poster" src="eistheke.jpg" width="1536" height="1024" alt="Drei Eiswaffeln mit Beeren und Kirsche, Mango und Chili sowie Minze und Schokolade.">
-          <figcaption><span class="small-star" aria-hidden="true">✦</span> Frisch aus der Eisküche <span class="small-star" aria-hidden="true">✦</span></figcaption>
-        </figure>
+        <figure class="shop-photo"><img src="theke.webp" width="1450" height="816" alt="Offene Eistheke im Morgenlicht mit Pistazien-, Beeren- und Mangoeis."></figure>
       </section>
+      <section id="plan" class="shift-plan" aria-labelledby="plan-title">
+        <div class="plan-lead"><p class="eyebrow">Aufgabenübersicht</p><h2 id="plan-title">Ihr Schichtplan<span>.</span></h2>
+          <p>Beginnen Sie im Shop oder wählen Sie einen Alltagsfall. Die Reparaturen öffnen sich, sobald das zugehörige Rätsel gelöst ist.</p>
+          <label for="shift-progress" id="shift-count">0 von 9 Aufgaben gelöst</label><progress id="shift-progress" max="9" value="0">0 von 9</progress>
+        </div>
+        <div class="route"><h3>An der Eistheke</h3><ul>
+          <li><a href="#raetsel">Die vierte Sorte</a><a class="route-fix" href="#suchschutz">Zur Reparatur</a></li>
+          <li><a href="#gaestebuch">Krach an der Eistafel</a><a class="route-fix" href="#textschutz">Zur Reparatur</a></li>
+          <li><a href="#schichtwechsel">Schichtwechsel zu zweit</a></li></ul></div>
+        <div class="route"><h3>Im Sicherheitsdienst</h3><ul>
+          <li><a href="#postfach">Verdächtige Liefermail prüfen</a></li><li><a href="#anmeldung">Anmeldungen bestätigen</a></li>
+          <li><a href="#schichtausweis">Schichtausweis ausstellen</a></li><li><a href="#sicherung">Eiskarte wiederherstellen</a></li></ul></div>
+      </section>
+      <details class="guide" id="tutorial"><summary><span>Tutorial</span><strong>So spielen Sie Ihre erste Schicht</strong></summary>
+        <div class="guide-body"><div><h3>Mit einer Suche beginnen</h3><ol class="steps"><li>Öffnen Sie <a href="#raetsel">Die vierte Sorte</a>. Geben Sie <b>Mango</b> ein und wählen Sie <b>Suchen</b>. Sie sehen einen Treffer. Dafür gibt es noch keine Punkte.</li><li>Lesen Sie den Bon unter dem Auftrag. Bauen Sie daraus einen Spielbefehl für Theke und Lager und testen Sie ihn. Bei vier Treffern erhalten Sie Ihre ersten 50 Punkte.</li><li>Öffnen Sie die freigeschaltete Reparatur und prüfen Sie nach dem Einschalten des Schutzes beide Eingaben. Die zwei Zeilen unter der Aufgabe zeigen Ihren Fortschritt.</li></ol></div>
+        <div><h3>Die weiteren Aufgaben bearbeiten</h3><p>Im <a href="#gaestebuch">Gästebuch</a> vergleichen Sie einen normalen Kommentar mit einem Tafelstempel. Beim <a href="#schichtwechsel">Schichtwechsel</a> kombinieren Sie zu zweit zwei Rollenkarten.</p>
+        <p>Im <a href="#dienst">Sicherheitsdienst</a> öffnen Sie einen der vier farbigen Aufträge. Lesen Sie zuerst das Beweismaterial, füllen Sie dann die Felder aus und drücken Sie die Prüftaste. Bei einem Fehler erhalten Sie einen Hinweis und dürfen erneut versuchen.</p>
+        <p>Unter <a href="#spielstand">Spielstand</a> sehen Sie jede Wertung. Jeder neue Alltagsfall bringt einmalig 25 Punkte. Für eine neue Person können Sie dort eine neue Runde beginnen.</p>
+        <a class="text-link" href="tutorial.pdf">Arbeitsblatt zu allen neun Aufgaben (PDF)</a></div></div></details>
       <section id="eiskarte" aria-labelledby="menu-title" class="menu section">
         <div class="section-cap"><p class="eyebrow"><span class="line"></span> In der Auslage</p><p class="label-note">Preis pro Kugel</p></div>
         <h2 id="menu-title">Die Eiskarte<span>.</span></h2>
@@ -130,13 +145,79 @@
           <label for="case-time">Wann entstand das zweite Tafelbild?</label><select id="case-time" required><option value="">Uhrzeit wählen</option><option value="14:04">14:04 Uhr</option><option value="14:07">14:07 Uhr</option><option value="14:08">14:08 Uhr</option><option value="14:10">14:10 Uhr</option></select>
           <label for="case-reason">Welche Beobachtung belegt Ihre Wahl?</label><select id="case-reason" required><option value="">Begründung wählen</option><option value="last">Es ist der letzte Eintrag der gesamten Schicht.</option><option value="match">Zeitfenster, Tafelmarken und Meldung passen zusammen.</option><option value="word">Dasselbe Wort steht im Kommentar. Das Wort allein genügt.</option></select>
           <button type="submit" class="button dark">Fallbericht prüfen</button></form><p class="feedback" role="status" id="case-feedback"></p>
-          <p class="lesson" id="case-lesson" hidden><b>Fall aufgeklärt.</b> Eintrag 3 trug um 14:07 Uhr den passenden Stempel. Um 14:08 Uhr war die Meldung auf der Tafel zu sehen.</p>
+          <p class="lesson" id="case-lesson" hidden><b>Fall aufgeklärt.</b> Eintrag 3 trug um 14:07 Uhr den passenden Stempel. Um 14:08 Uhr war die Meldung auf der Tafel zu sehen. <a href="#dienst">Weiter zum Sicherheitsdienst</a></p>
         </div>
       </section>
+      <section id="dienst" class="lab section" aria-labelledby="dienst-title">
+        <p class="eyebrow"><span class="line"></span> IT-Security im Alltag</p>
+        <h2 id="dienst-title">Hinter der Theke<span>.</span></h2>
+        <p class="lab-intro">Vier Situationen aus Ihrer Schicht. Öffnen Sie einen Auftrag und prüfen Sie Ihre Entscheidung. Jeder gelöste Auftrag bringt 25 Punkte.</p>
+
+        <details class="file-card rose" id="postfach" name="schichtfall">
+          <summary><span class="file-category">Posteingang</span><strong>Eine Lieferung, zwei Mails</strong><span class="chip" id="mail-chip">25 Pkt.</span></summary>
+          <div class="file-body"><div><h3>Welche Mail braucht eine Rückfrage?</h3>
+            <p>Sie erwarten die Lieferung 471. Im Lieferantenbuch stehen <code>frostpost.example</code> und die Durchwahl <b>214</b>. Neue Zahlungsdaten müssen telefonisch bestätigt werden.</p>
+            <div class="record"><b>Mail A · 08:10</b><span>Von <code>lager@frostpost.example</code></span><p>„Lieferung 471 kommt wie vereinbart um 11 Uhr.“</p></div>
+            <div class="record"><b>Mail B · 08:14</b><span>Von <code>kasse@frostpost-service.example</code></span><p>„Für Lieferung 471 gilt ab heute ein neues Konto. Bitte ändern Sie die Zahlungsdaten vor 9 Uhr.“</p></div>
+            <details class="tip"><summary>Hinweis lesen</summary><p>Vergleichen Sie die vollständige Adresse hinter dem @ mit dem Lieferantenbuch. Die Bestellnummer allein beweist die Herkunft einer Nachricht nicht.</p></details>
+          </div><div class="response"><h3>Ihre Entscheidung</h3><p>Wählen Sie die auffällige Nachricht und den Weg, auf dem Sie die Zahlungsänderung prüfen würden.</p>
+            <form id="mail-form"><label for="mail-message">Welche Mail legen Sie zurück?</label><select required id="mail-message"><option value="">Mail auswählen</option><option value="a">Mail A</option><option value="b">Mail B</option></select>
+            <label for="mail-contact">Wie prüfen Sie die Änderung?</label><select required id="mail-contact"><option value="">Kontaktweg auswählen</option><option value="reply">Der Mail antworten und um Bestätigung bitten</option><option value="book">Die bekannte Durchwahl 214 aus dem Lieferantenbuch anrufen</option><option value="number">Die Lieferung anhand der Nummer 471 freigeben</option></select><button class="button dark">Entscheidung prüfen</button></form>
+            <p class="feedback" id="mail-feedback" role="status"></p><p id="mail-lesson" class="lesson" hidden><b>Zahlungsänderung zurückgestellt.</b> Die abweichende Domain und der Zeitdruck sind Warnzeichen. Ein unabhängig bekannter Kontakt kann die Änderung bestätigen. <a href="#anmeldung">Weiter zur Anmeldung</a></p>
+          </div></div>
+        </details>
+
+        <details class="file-card mint-file" id="anmeldung" name="schichtfall">
+          <summary><span class="file-category">Anmeldung</span><strong>Wessen Freigabe ist das?</strong><span class="chip" id="mfa-chip">25 Pkt.</span></summary>
+          <div class="file-body"><div><h3>Zwei Meldungen auf dem Diensthandy</h3><p>Eine Mehrfaktor-Anmeldung (MFA) verlangt hier zusätzlich zum Passwort eine Bestätigung am Handy. Ihr Schichtzettel hält fest, wann Sie selbst eine Anmeldung gestartet haben.</p>
+            <div class="record"><b>09:12 · An der Kasse</b><p>Sie melden sich selbst an Kasse 3 an. Kasse und Handy zeigen dieselbe Prüfnummer 41. Die Meldung nennt Kasse 3.</p></div>
+            <div class="record"><b>09:44 · In der Pause</b><p>Sie haben keine Anmeldung begonnen. Auf dem Handy erscheint „Anmeldung am Büro-PC bestätigen?“.</p></div>
+            <details class="tip"><summary>Hinweis lesen</summary><p>Prüfen Sie für jede Meldung, ob Sie selbst gerade genau diese Anmeldung begonnen haben. Im Shop werden unerwartete Anfragen dem IT-Team gemeldet.</p></details>
+          </div><div class="response"><h3>Freigaben prüfen</h3><p>Entscheiden Sie für jede Uhrzeit einzeln, wie Sie mit der Anfrage umgehen.</p>
+            <form id="mfa-form"><label for="mfa-known">09:12 · Eigene Anmeldung an Kasse 3</label><select id="mfa-known" required><option value="">Aktion wählen</option><option value="deny">Ablehnen und als fremden Versuch melden</option><option value="approve">Passende eigene Anmeldung bestätigen</option></select>
+            <label for="mfa-unknown">09:44 · Meldung in der Pause</label><select id="mfa-unknown" required><option value="">Aktion wählen</option><option value="accept">Bestätigen, damit die Meldung verschwindet</option><option value="ignore">Bis zur nächsten Schicht warten</option><option value="report">Ablehnen und dem IT-Team melden</option></select><button class="button dark">Freigaben prüfen</button></form>
+            <p class="feedback" id="mfa-feedback" role="status"></p><p id="mfa-lesson" class="lesson" hidden><b>Eigene Anmeldung bestätigt, fremden Versuch gemeldet.</b> Eine Freigabe gehört zu einem konkreten Anmeldevorgang. <a href="#schichtausweis">Weiter zum Schichtausweis</a></p>
+          </div></div>
+        </details>
+
+        <details class="file-card saffron" id="schichtausweis" name="schichtfall">
+          <summary><span class="file-category">Zugriffsrechte</span><strong>Ein Ausweis für Sam</strong><span class="chip" id="rights-chip">25 Pkt.</span></summary>
+          <div class="file-body"><div><h3>Welche Rechte braucht die Aushilfe?</h3>
+            <div class="record"><b>Dienstplan · Samstag, 12–16 Uhr</b><p>Sam verkauft Eis. Dazu muss Sam die Sortenpreise nachsehen und Verkäufe buchen können. Preisänderungen und Personalverwaltung übernimmt die Schichtleitung. Weitere Schichten sind nicht vereinbart.</p></div>
+            <p>Stellen Sie den Ausweis für genau diesen Dienst aus. Kreuzen Sie jedes benötigte Recht an und legen Sie fest, wann der Zugang endet.</p>
+            <details class="tip"><summary>Hinweis lesen</summary><p>Prüfen Sie jedes Recht gegen ein Verb im Dienstplan. „Nachsehen“ und „ändern“ sind verschiedene Tätigkeiten.</p></details>
+          </div><div class="response"><h3>Schichtausweis ausstellen</h3><form id="rights-form">
+            <fieldset><legend>Welche Rechte erhält Sam?</legend>
+              <label class="tick"><input type="checkbox" id="rights-prices">Sortenpreise lesen</label>
+              <label class="tick"><input type="checkbox" id="rights-edit">Preise ändern</label>
+              <label class="tick"><input type="checkbox" id="rights-sale">Verkäufe buchen</label>
+              <label class="tick"><input type="checkbox" id="rights-staff">Personal verwalten</label></fieldset>
+            <label for="rights-end">Wann endet der Zugang?</label><select id="rights-end" required><option value="">Gültigkeit wählen</option><option value="week">Am Ende der nächsten Woche</option><option value="shift">Samstag um 16 Uhr</option><option value="never">Unbefristet</option></select>
+            <button class="button dark">Ausweis prüfen</button></form>
+            <p class="feedback" id="rights-feedback" role="status"></p><p id="rights-lesson" class="lesson" hidden><b>Ausweis ausgestellt.</b> Sam kann die vereinbarten Aufgaben bis Schichtende ausführen. Das ist das Prinzip der geringsten Rechte. <a href="#sicherung">Weiter zur Datensicherung</a></p>
+          </div></div>
+        </details>
+
+        <details class="file-card lilac" id="sicherung" name="schichtfall">
+          <summary><span class="file-category">Datensicherung</span><strong>Die verschwundene Eiskarte</strong><span class="chip" id="backup-chip">25 Pkt.</span></summary>
+          <div class="file-body"><div><h3>Welcher Stand passt zur Bestellung?</h3>
+            <div class="record"><b>Schichtprotokoll</b><p><strong>09:00</strong> · Die Karte enthält drei Sorten.</p><p><strong>10:10</strong> · Mango wird auf 2,30 € geändert.</p><p><strong>10:20</strong> · Die Minzsorte wird versehentlich gelöscht.</p></div>
+            <ol class="steps"><li>Wählen Sie eine Sicherung und klicken Sie auf <b>Testkopie laden</b>.</li><li>Lesen Sie die Testkarte. Gesucht sind alle drei Sorten mit dem neuen Mango-Preis. Sie können beliebig viele Kopien vergleichen.</li><li>Tragen Sie den Mango-Preis der passenden Kopie ein und wählen Sie <b>Wiederherstellung prüfen</b>.</li></ol>
+            <details class="tip"><summary>Hinweis lesen</summary><p>Ein geeigneter Stand muss die Preisänderung schon enthalten und vor der Löschung entstanden sein.</p></details>
+          </div><div class="response"><h3>Wiederherstellung im Testbereich</h3>
+            <label for="backup-version">Sicherung vom Samstag</label><select id="backup-version"><option value="">Sicherung wählen</option><option value="early">09:00 Uhr</option><option value="target">10:15 Uhr</option><option value="late">10:30 Uhr</option></select>
+            <button class="button plain" id="backup-load" type="button">Testkopie laden</button>
+            <div class="record preview" aria-live="polite"><b>Ihre Testkarte</b><p id="backup-preview">Noch keine Testkopie geladen.</p></div>
+            <form id="backup-form"><label for="backup-price">Mango-Preis in der geladenen Kopie (Euro)</label><input id="backup-price" inputmode="decimal" maxlength="8" placeholder="z. B. 1,80" required><button class="button dark">Wiederherstellung prüfen</button></form>
+            <p class="feedback" id="backup-feedback" role="status"></p><p id="backup-lesson" class="lesson" hidden><b>Eiskarte wiederhergestellt.</b> Die Testkopie enthält drei Sorten und den richtigen Preis. Erst der Blick in die wiederhergestellten Daten zeigt, ob die Sicherung den benötigten Stand enthält. <a href="#spielstand">Zum Spielstand</a></p>
+          </div></div>
+        </details>
+      </section>
+
       <section class="scoreboard section" id="spielstand" aria-labelledby="score-title">
-        <div><p class="eyebrow">Ihr Spielstand</p><h2 id="score-title"><span id="total">0</span> / 200 Punkte</h2><p id="progress-copy" role="status">Beginnen Sie mit der Sortensuche.</p>
+        <div><p class="eyebrow">Ihr Spielstand</p><h2 id="score-title"><span id="total">0</span> / 300 Punkte</h2><p id="progress-copy" role="status">Beginnen Sie mit der Sortensuche.</p>
         <p class="storage-note" id="storage-note">Ihr Fortschritt wird in diesem Browser gespeichert.</p></div>
-        <div><ul class="tally"><li>Die vierte Sorte <strong id="sql-score">0 / 50</strong></li><li>Krach an der Eistafel <strong id="xss-score">0 / 50</strong></li><li>Sortensuche reparieren <strong id="sqlfix-score">0 / 25</strong></li><li>Gästebuch reparieren <strong id="xssfix-score">0 / 25</strong></li><li>Schichtwechsel <strong id="case-score">0 / 50</strong></li></ul><button class="text-link reset" id="reset-button" type="button">Neue Runde beginnen</button></div>
+        <div><ul class="tally"><li>Die vierte Sorte <strong id="sql-score">0 / 50</strong></li><li>Krach an der Eistafel <strong id="xss-score">0 / 50</strong></li><li>Sortensuche reparieren <strong id="sqlfix-score">0 / 25</strong></li><li>Gästebuch reparieren <strong id="xssfix-score">0 / 25</strong></li><li>Schichtwechsel <strong id="case-score">0 / 50</strong></li><li>Liefermail prüfen <strong id="mail-score">0 / 25</strong></li><li>Anmeldungen prüfen <strong id="mfa-score">0 / 25</strong></li><li>Schichtausweis ausstellen <strong id="rights-score">0 / 25</strong></li><li>Eiskarte wiederherstellen <strong id="backup-score">0 / 25</strong></li></ul><button class="text-link reset" id="reset-button" type="button">Neue Runde beginnen</button></div>
       </section>
     </div>
   </main>
