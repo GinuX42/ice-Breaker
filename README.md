@@ -1,6 +1,6 @@
 # ice-Breaker
 
-[Zum Eisshop](https://ginux42.github.io/kugelkrawall/)
+[Zum Eisshop](https://ginux42.github.io/ice-Breaker/)
 
 ## Unterrichtsablauf
 
